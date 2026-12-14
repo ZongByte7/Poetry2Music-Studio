@@ -1,0 +1,136 @@
+.scene-gallery {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--poster-h);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 0 72%, transparent 100%);
+}
+.scene-backdrop {--moon-x: 81%; position: absolute; inset: 0; overflow: hidden; pointer-events: none}
+.scene-backdrop > * {position: absolute; inset: 0; pointer-events: none}
+.scene-sky {
+  background:
+    linear-gradient(180deg, #100e185c, transparent 25% 65%, #130f1b88),
+    radial-gradient(ellipse at 76% 52%, color-mix(in srgb, var(--scene-glow) 8%, transparent), transparent 50%),
+    linear-gradient(168deg, var(--scene-start) 5%, var(--scene-end) 88%);
+  transition: all 1.2s ease;
+}
+.scene-arriving {animation: scene-arrive 1.2s ease both}
+.scene-celestial {color: var(--scene-glow)}
+.moon-disc {
+  position: absolute;
+  left: var(--moon-x);
+  top: 21%;
+  width: clamp(30px, 4.3vw, 65px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 37% 32%, #fff3, transparent 36%),
+    radial-gradient(ellipse at 66% 60%, #51445b30, transparent 33%),
+    radial-gradient(ellipse at 28% 69%, #75687733, transparent 23%), var(--scene-glow);
+  box-shadow: inset -3px -2px 8px #60526a42, 0 0 17px color-mix(in srgb, currentColor 16%, transparent);
+}
+.moon-disc::before {
+  content: '';
+  position: absolute;
+  inset: -95%;
+  border-radius: inherit;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 23%, transparent), transparent 68%);
+  animation: moon-breath 9s ease-in-out infinite alternate;
+}
+.warm-moon .moon-disc {top: 24%; width: clamp(35px, 4.9vw, 73px)}
+.cloud-light {
+  position: absolute;
+  inset: 12% -9% 27% 30%;
+  transform: rotate(-8deg);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, currentColor 8%, transparent), transparent 67%);
+}
+.moon-reflection {
+  position: absolute;
+  top: 52%;
+  left: var(--moon-x);
+  width: clamp(72px, 12vw, 180px);
+  height: 25%;
+  transform: translateX(-50%);
+  fill: currentColor;
+  animation: moon-breath 8s ease-in-out infinite alternate-reverse;
+}
+.scene-backdrop > .scene-terrain {inset: -10px; transition: transform .75s cubic-bezier(.17,.69,.24,1)}
+.terrain-drift {position: relative; height: 100%; animation: terrain-drift 27s ease-in-out infinite alternate}
+.scene-illustration {display: block}
+.scene-skiff {position: absolute; left: 14%; top: 71%; width: clamp(58px, 8vw, 118px); height: auto; transform: translateY(-80%)}
+.scene-bamboo {position: absolute; left: -2%; top: 36%; width: clamp(96px, 16vw, 235px); height: 46%; color: #1e302f; opacity: .83}
+.scene-pines {position: absolute; left: 3%; top: 48%; width: clamp(85px, 16vw, 230px); height: 28%; color: #282331; opacity: .85}
+.scene-wave {animation: tide-swell 19s ease-in-out infinite alternate}
+.scene-particles {width: 100%; height: 100%}
+.scene-backdrop[data-motion=paused] :is(.terrain-drift,.scene-wave,.moon-reflection),
+.scene-backdrop[data-motion=paused] .moon-disc::before {animation-play-state: paused}
+@keyframes scene-arrive {from {opacity: 0} to {opacity: 1}}
+@keyframes moon-breath {from {opacity: .55} to {opacity: .95}}
+@keyframes terrain-drift {from {transform: translate(-1.5px, 1px)} to {transform: translate(1.5px, -1px)}}
+@keyframes tide-swell {from {transform: translate(-5px, 1px)} to {transform: translate(5px, -2px)}}
+
+.verse-stack {display: grid; place-items: center}
+.verse-stack > * {grid-area: 1 / 1}
+.verse-arriving {animation: verse-arrive 1.2s ease both}
+.verse-departing {animation: verse-depart .55s ease both; pointer-events: none}
+.verse-fill {
+  position: relative;
+  display: inline-block;
+  min-height: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-shadow: inherit;
+  background: none;
+  border: 0;
+}
+.verse-fill:hover {background: none; color: #fff8f4}
+.verse-fill .verse-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translate(-50%, 3px);
+  padding: 3px 10px;
+  white-space: nowrap;
+  color: #eee0e9;
+  background: #1d1826e8;
+  border-radius: 5px;
+  font: 12px/1.6 var(--sans);
+  letter-spacing: .02em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.verse-fill:focus-visible .verse-hint {opacity: 1; transform: translate(-50%, 0)}
+@media (hover: hover) {
+  .verse-fill:hover .verse-hint {opacity: 1; transform: translate(-50%, 0)}
+}
+.poster-source cite {display: inline-flex; align-items: center; gap: 9px; font-style: normal; white-space: nowrap}
+.poster-source cite::before,.poster-source cite::after {content: ''; width: 17px; height: 1px; background: #e2c7d355}
+.scene-switch {
+  flex: none;
+  white-space: nowrap;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 6px;
+  font: 12px/1.5 var(--sans);
+  letter-spacing: .03em;
+  color: #c8bdca;
+  background: transparent;
+}
+.scene-switch:hover,.scene-switch:focus-visible {color: #f4eaf0; background: #f0d9ec0d}
+.scene-switch svg {width: 13px; height: 13px; transition: transform .45s ease}
+.scene-switch:hover svg,.scene-switch:focus-visible svg {transform: rotate(40deg)}
+@keyframes verse-arrive {0%,30% {opacity: 0} 100% {opacity: 1}}
+@keyframes verse-depart {to {opacity: 0}}
+@media (prefers-reduced-motion: reduce) {
+  .scene-backdrop,.scene-backdrop *,.scene-backdrop *::before,.verse-arriving,.verse-departing {animation: none}
+  .verse-departing {visibility: hidden}
+}
